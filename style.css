@@ -1,0 +1,118 @@
+:root {
+  --fundo: #c9cec6;
+  --corpo: #e4e6e0;
+  --visor: #b9c6a6;
+  --tinta: #1d2a1a;
+  --claro: #f7f7f3;
+}
+
+* { box-sizing: border-box; }
+
+/* Centraliza a calculadora na tela (largura e altura) */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: var(--fundo);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.calculadora {
+  width: 320px;
+  max-width: 100%;
+  padding: 16px;
+  background: var(--corpo);
+  border-radius: 20px;
+  box-shadow: 0 2px 0 #fff inset, 0 18px 40px -16px rgba(29, 42, 26, 0.45);
+}
+
+/* Visor */
+.visor {
+  min-height: 92px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: right;
+  overflow: hidden;
+  color: var(--tinta);
+  background: var(--visor);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(29, 42, 26, 0.25);
+}
+
+.historico {
+  min-height: 1.2em;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0.7;
+}
+
+.display {
+  display: block; /* output é inline por padrão */
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.display.longo { font-size: 1.7rem; }
+.display.erro  { font-size: 1.6rem; }
+
+/* Teclado */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Cada tipo de tecla só define duas cores; a regra .tecla usa as duas */
+.numero   { --bg: var(--claro); --bg-hover: #ffffff; --cor: var(--tinta); }
+.funcao   { --bg: #c5c9c0;      --bg-hover: #b4b9af; --cor: var(--tinta); }
+.operador { --bg: #3a4b5c;      --bg-hover: #4e6378; --cor: var(--claro); }
+.igual    { --bg: #1f6f5c;      --bg-hover: #2a8c75; --cor: var(--claro); }
+
+.tecla {
+  height: 56px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--cor);
+  background: var(--bg);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(29, 42, 26, 0.18);
+  transition: background-color 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+/* Hover só em dispositivos com mouse (evita "grudar" no celular) */
+@media (hover: hover) {
+  .tecla:hover { background: var(--bg-hover); }
+}
+
+.tecla:active,
+.tecla.pressionado {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 rgba(29, 42, 26, 0);
+}
+
+.tecla:focus-visible {
+  outline: 3px solid #1f6f5c;
+  outline-offset: 2px;
+}
+
+.zero { grid-column: span 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tecla { transition: none; }
+}
