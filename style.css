@@ -8,7 +8,6 @@
 
 * { box-sizing: border-box; }
 
-/* Centraliza a calculadora na tela (largura e altura) */
 body {
   margin: 0;
   min-height: 100vh;
@@ -30,7 +29,6 @@ body {
   box-shadow: 0 2px 0 #fff inset, 0 18px 40px -16px rgba(29, 42, 26, 0.45);
 }
 
-/* Visor */
 .visor {
   min-height: 92px;
   margin-bottom: 14px;
@@ -56,7 +54,7 @@ body {
 }
 
 .display {
-  display: block; /* output é inline por padrão */
+  display: block;
   font-family: "DM Mono", ui-monospace, monospace;
   font-size: 2.4rem;
   font-weight: 500;
@@ -68,14 +66,12 @@ body {
 .display.longo { font-size: 1.7rem; }
 .display.erro  { font-size: 1.6rem; }
 
-/* Teclado */
 .teclado {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
-/* Cada tipo de tecla só define duas cores; a regra .tecla usa as duas */
 .numero   { --bg: var(--claro); --bg-hover: #ffffff; --cor: var(--tinta); }
 .funcao   { --bg: #c5c9c0;      --bg-hover: #b4b9af; --cor: var(--tinta); }
 .operador { --bg: #3a4b5c;      --bg-hover: #4e6378; --cor: var(--claro); }
@@ -95,7 +91,6 @@ body {
   transition: background-color 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease;
 }
 
-/* Hover só em dispositivos com mouse (evita "grudar" no celular) */
 @media (hover: hover) {
   .tecla:hover { background: var(--bg-hover); }
 }

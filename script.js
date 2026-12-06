@@ -1,17 +1,14 @@
-// ---------- Elementos ----------
 const display = document.getElementById('display');
 const historico = document.getElementById('historico');
 const teclado = document.getElementById('teclado');
 
-// ---------- Estado ----------
-let atual = '0';          // número em digitação (string)
-let anterior = null;      // número guardado antes do operador
-let operador = null;      // '+', '−', '×', '÷' ou null
-let sobrescrever = false; // próximo dígito começa um número novo?
-let textoHistorico = '';  // ex.: "12 + 3 =" após o igual
+let atual = '0';
+let anterior = null;
+let operador = null;
+let sobrescrever = false;
+let textoHistorico = '';
 let erro = false;
 
-// ---------- Utilidades ----------
 const formatar = texto => texto.replace('.', ',');
 
 function calcular(a, b, op) {
@@ -24,15 +21,13 @@ function calcular(a, b, op) {
     case '−': resultado = a - b; break;
     case '×': resultado = a * b; break;
     case '÷':
-      if (b === 0) return null;      // divisão por zero
+      if (b === 0) return null;
       resultado = a / b;
       break;
   }
-  // evita 0.1 + 0.2 = 0.30000000000000004
   return Number(resultado.toFixed(10));
 }
 
-// ---------- Única função que mexe na tela ----------
 function atualizarTela() {
   display.textContent = erro ? 'Erro' : formatar(atual);
   display.classList.toggle('longo', display.textContent.length > 9);
@@ -40,7 +35,6 @@ function atualizarTela() {
   historico.textContent = operador ? `${formatar(anterior)} ${operador}` : textoHistorico;
 }
 
-// ---------- Ações (só alteram o estado) ----------
 function comecarNumero() {
   if (!sobrescrever) return;
   atual = '0';
@@ -62,13 +56,11 @@ function decimal() {
 }
 
 function escolherOperador(op) {
-  // Encadeamento (2 + 3 + 4): resolve o que estava pendente
   if (operador !== null && !sobrescrever) {
     const resultado = calcular(anterior, atual, operador);
     if (resultado === null) { erro = true; return; }
     atual = String(resultado);
   }
-  // Se o operador foi apenas trocado, atual não mudou e só o símbolo é atualizado
   anterior = atual;
   operador = op;
   sobrescrever = true;
@@ -107,7 +99,6 @@ function limpar() {
   erro = false;
 }
 
-// ---------- Cliques: um único ouvinte (delegação de eventos) ----------
 teclado.addEventListener('click', evento => {
   const botao = evento.target.closest('button');
   if (!botao) return;
@@ -127,7 +118,6 @@ teclado.addEventListener('click', evento => {
   atualizarTela();
 });
 
-// ---------- Teclado físico: reaproveita o clique dos botões ----------
 const atalhos = {
   '+': '[data-valor="+"]',
   '-': '[data-valor="−"]',
@@ -150,7 +140,7 @@ document.addEventListener('keydown', evento => {
   const botao = seletor && teclado.querySelector(seletor);
   if (!botao) return;
 
-  evento.preventDefault(); // evita o Enter "clicar" de novo no botão focado
+  evento.preventDefault();
   botao.click();
   botao.classList.add('pressionado');
   setTimeout(() => botao.classList.remove('pressionado'), 100);
